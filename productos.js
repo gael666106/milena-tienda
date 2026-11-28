@@ -9,7 +9,7 @@ const ADMIN_PASSWORD = 'milena2026'; // Cambia esta contraseña
 // Productos por defecto (se usan solo la primera vez)
 const productosDefault = [
   {
-    id: 'yan-1',
+    id: 'yam-1',
     marca: 'yambal',
     nombre: 'Perfume Yambal 1',
     descripcion: 'Fragancia elegante y duradera',
@@ -19,7 +19,7 @@ const productosDefault = [
     activo: true
   },
   {
-    id: 'yan-2',
+    id: 'yam-2',
     marca: 'yambal',
     nombre: 'Perfume Yambal 2',
     descripcion: 'Aroma fresco y sofisticado',
@@ -29,7 +29,7 @@ const productosDefault = [
     activo: true
   },
   {
-    id: 'yan-3',
+    id: 'yam-3',
     marca: 'yambal',
     nombre: 'Perfume Yambal 3',
     descripcion: 'Notas florales intensas',
@@ -326,7 +326,7 @@ function generarMensajeWhatsApp() {
 
   let mensaje = 'Hola Milena, quiero hacer el siguiente pedido:%0A%0A';
   carrito.forEach(item => {
-    mensaje += `• ${item.nombre} (${item.marca === 'yanbal' ? 'Yanbal' : 'Ésika'}) x${item.cantidad} — Bs. ${item.precio * item.cantidad}%0A`;
+    mensaje += `• ${item.nombre} (${item.marca === 'yambal' ? 'Yambal' : 'Ésika'}) x${item.cantidad} — Bs. ${item.precio * item.cantidad}%0A`;
   });
   mensaje += `%0A*Total: Bs. ${totalCarrito()}*%0A%0A¿Me confirmas disponibilidad y forma de pago?`;
   return mensaje;
@@ -395,7 +395,7 @@ function renderAdminProductos() {
               <strong>${p.nombre}</strong>
               <br><small>${p.descripcion || ''}</small>
             </td>
-            <td>${p.marca === 'yanbal' ? 'Yanbal' : 'Ésika'}</td>
+            <td>${p.marca === 'yambal' ? 'Yambal' : 'Ésika'}</td>
             <td>Bs. ${p.precio}</td>
             <td>${p.stock}</td>
             <td>
