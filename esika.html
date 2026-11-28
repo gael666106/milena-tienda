@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ésika - Milena</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>💄 ÉSIKA</h1>
+    <p>Perfumes y Cosméticos</p>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="yanbal.html">Yanbal</a>
+    <a href="esika.html" class="activo">Ésika</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="carrito.html" class="nav-carrito">
+        🛒 Carrito
+        <span id="contador-carrito">0</span>
+    </a>
+</nav>
+
+<main>
+    <section class="bienvenida">
+        <h2>Catálogo Ésika</h2>
+        <p>Conoce nuestros productos disponibles. Agrega al carrito y pide por WhatsApp.</p>
+    </section>
+
+    <section class="productos" id="lista-productos">
+        <!-- Se llena con JavaScript -->
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Milena - Perfumes y Cosméticos</p>
+</footer>
+
+<script src="productos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        renderProductos('esika', 'lista-productos');
+    });
+</script>
+</body>
+</html>

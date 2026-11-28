@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Milena</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>🛒 Tu carrito</h1>
+    <p>Milena - Perfumes y Cosméticos</p>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="yanbal.html">Yanbal</a>
+    <a href="esika.html">Ésika</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="carrito.html" class="nav-carrito activo">
+        🛒 Carrito
+        <span id="contador-carrito">0</span>
+    </a>
+</nav>
+
+<main>
+    <div id="carrito-vacio" class="carrito-vacio" style="display:none;">
+        <p>Tu carrito está vacío.</p>
+        <a class="boton" href="index.html">Ver productos</a>
+    </div>
+
+    <div id="carrito-contenido" style="display:none;">
+        <div id="lista-carrito">
+            <!-- Items del carrito -->
+        </div>
+
+        <div class="resumen-carrito">
+            <p class="total">Total: <span id="total-carrito">Bs. 0</span></p>
+            <div class="acciones-carrito">
+                <button class="btn-pedir" onclick="pedirPorWhatsApp()">
+                    💬 Pedir por WhatsApp
+                </button>
+                <button class="btn-vaciar" onclick="if(confirm('¿Vaciar el carrito?')){vaciarCarrito(); renderCarrito();}">
+                    Vaciar carrito
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Milena - Perfumes y Cosméticos</p>
+</footer>
+
+<script src="productos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCarrito();
+    });
+</script>
+</body>
+</html>
