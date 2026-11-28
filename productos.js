@@ -10,8 +10,8 @@ const ADMIN_PASSWORD = 'milena2026'; // Cambia esta contraseña
 const productosDefault = [
   {
     id: 'yan-1',
-    marca: 'yanbal',
-    nombre: 'Perfume Yanbal 1',
+    marca: 'yambal',
+    nombre: 'Perfume Yambal 1',
     descripcion: 'Fragancia elegante y duradera',
     precio: 180,
     stock: 5,
@@ -20,8 +20,8 @@ const productosDefault = [
   },
   {
     id: 'yan-2',
-    marca: 'yanbal',
-    nombre: 'Perfume Yanbal 2',
+    marca: 'yambal',
+    nombre: 'Perfume Yambal 2',
     descripcion: 'Aroma fresco y sofisticado',
     precio: 195,
     stock: 3,
@@ -30,8 +30,8 @@ const productosDefault = [
   },
   {
     id: 'yan-3',
-    marca: 'yanbal',
-    nombre: 'Perfume Yanbal 3',
+    marca: 'yambal',
+    nombre: 'Perfume Yambal 3',
     descripcion: 'Notas florales intensas',
     precio: 210,
     stock: 0,
@@ -289,7 +289,7 @@ function renderCarrito() {
       <div class="item-carrito" data-id="${item.id}">
         <div class="item-info">
           <h4>${item.nombre}</h4>
-          <p class="item-marca">${item.marca === 'yanbal' ? 'Yanbal' : 'Ésika'}</p>
+          <p class="item-marca">${item.marca === 'yambal' ? 'Yambal' : 'Ésika'}</p>
           <p class="item-precio">Bs. ${item.precio} c/u</p>
         </div>
         <div class="item-controles">
