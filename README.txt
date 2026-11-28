@@ -4,7 +4,7 @@ MILENA - Tienda de Perfumes y Cosméticos
 
 Archivos incluidos:
 - index.html      → Página de inicio
-- yanbal.html     → Catálogo Yanbal (dinámico)
+- yambal.html     → Catálogo Yambal (dinámico)
 - esika.html      → Catálogo Ésika (dinámico)
 - carrito.html    → Carrito de compras
 - contacto.html   → Contacto y WhatsApp
