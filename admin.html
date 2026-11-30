@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
 <header>
     <h1>⚙️ Administración</h1>
     <p>Milena - Panel de control</p>
@@ -18,41 +17,37 @@
     <a href="yambal.html">Yambal</a>
     <a href="esika.html">Ésika</a>
     <a href="contacto.html">Contacto</a>
-    <a href="carrito.html" class="nav-carrito">
-        🛒 Carrito
-        <span id="contador-carrito">0</span>
-    </a>
+    <a href="carrito.html" class="nav-carrito">🛒 Carrito <span id="contador-carrito">0</span></a>
 </nav>
 
 <main>
-    <!-- LOGIN -->
     <div id="login-box" class="admin-login">
         <h2>Acceso restringido</h2>
         <p>Solo personal autorizado</p>
-        <input type="password" id="admin-password" placeholder="Contraseña" autocomplete="current-password">
-        <br>
-        <button class="btn-guardar" onclick="intentarLogin()">Entrar</button>
-        <p id="login-error" style="color:#e74c3c; margin-top:12px; display:none;">Contraseña incorrecta</p>
+        <form id="login-form">
+            <input type="email" id="admin-email" placeholder="Correo electrónico" autocomplete="username" required>
+            <input type="password" id="admin-password" placeholder="Contraseña" autocomplete="current-password" required>
+            <button type="submit" class="btn-guardar">Entrar</button>
+        </form>
+        <p id="login-error" style="color:#e74c3c; margin-top:12px; display:none;">
+            No se pudo iniciar sesión. Revisa tus datos.
+        </p>
     </div>
 
-    <!-- PANEL -->
     <div id="admin-panel" class="admin-panel">
         <div class="admin-header">
             <h2>Gestión de productos</h2>
             <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
         </div>
 
-        <!-- Formulario -->
-        <form id="form-producto" class="form-producto" onsubmit="guardarProductoForm(event)">
+        <form id="form-producto" class="form-producto">
             <h3 id="form-titulo">Agregar nuevo producto</h3>
             <input type="hidden" id="prod-id">
-
             <div class="form-grid">
                 <div class="form-group">
                     <label for="prod-nombre">Nombre *</label>
-                    <input type="text" id="prod-nombre" required placeholder="Ej: Perfume L'Essence">
+                    <input type="text" id="prod-nombre" required placeholder="Ej: Perfume">
                 </div>
-
                 <div class="form-group">
                     <label for="prod-marca">Marca *</label>
                     <select id="prod-marca" required>
@@ -60,31 +55,24 @@
                         <option value="esika">Ésika</option>
                     </select>
                 </div>
-
                 <div class="form-group full">
                     <label for="prod-descripcion">Descripción</label>
                     <textarea id="prod-descripcion" placeholder="Breve descripción del producto"></textarea>
                 </div>
-
                 <div class="form-group">
                     <label for="prod-precio">Precio (Bs.) *</label>
-                    <input type="number" id="prod-precio" min="0" step="1" required placeholder="180">
+                    <input type="number" id="prod-precio" min="0" step="0.01" required placeholder="180">
                 </div>
-
                 <div class="form-group">
                     <label for="prod-stock">Stock (cantidad) *</label>
                     <input type="number" id="prod-stock" min="0" step="1" required placeholder="5">
                 </div>
-
-                <!-- IMAGEN: subir archivo o pegar URL -->
                 <div class="form-group full">
                     <label>Foto del producto</label>
                     <div class="imagen-opciones">
                         <div class="opcion-subir">
-                            <label for="prod-archivo" class="btn-subir-foto">
-                                📷 Elegir foto desde el celular / PC
-                            </label>
-                            <input type="file" id="prod-archivo" accept="image/*" style="display:none;">
+                            <label for="prod-archivo" class="btn-subir-foto">📷 Elegir foto desde el celular / PC</label>
+                            <input type="file" id="prod-archivo" accept="image/jpeg,image/png,image/webp" style="display:none;">
                         </div>
                         <p class="o-texto">— o —</p>
                         <input type="url" id="prod-imagen" placeholder="Pegar enlace de imagen (opcional)">
@@ -94,7 +82,6 @@
                         <button type="button" class="btn-quitar-foto" onclick="quitarImagen()">✕ Quitar foto</button>
                     </div>
                 </div>
-
                 <div class="form-group full">
                     <label class="form-check">
                         <input type="checkbox" id="prod-activo" checked>
@@ -102,204 +89,100 @@
                     </label>
                 </div>
             </div>
-
             <div class="form-acciones">
                 <button type="submit" class="btn-guardar">💾 Guardar producto</button>
                 <button type="button" class="btn-cancelar" onclick="limpiarFormulario()">Cancelar</button>
             </div>
         </form>
 
-        <!-- Lista -->
         <h3 style="margin-bottom:16px; color:var(--color-principal);">Productos actuales</h3>
-        <div id="admin-lista">
-            <!-- Tabla generada por JS -->
-        </div>
-
+        <div id="admin-lista"></div>
         <p style="margin-top:24px; font-size:0.85rem; color:#888;">
-            💡 Consejo: usa fotos no muy pesadas (menos de 500 KB). Las imágenes se guardan en este navegador.
-            Para una tienda con muchos productos y fotos desde cualquier dispositivo, es mejor usar Firebase.
+            💡 Los productos y fotografías se guardan en Supabase para que los cambios se vean desde otros dispositivos.
         </p>
     </div>
 </main>
 
-<footer>
-    <p>© 2026 Milena - Panel de administración</p>
-</footer>
+<footer><p>© 2026 Milena - Panel de administración</p></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="productos.js"></script>
 <script>
-    // Variable temporal para la imagen en base64
-    let imagenBase64 = '';
+    async function intentarLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById('admin-email').value.trim();
+        const password = document.getElementById('admin-password').value;
+        const errorEl = document.getElementById('login-error');
 
-    function intentarLogin() {
-        const pass = document.getElementById('admin-password').value;
-        if (loginAdmin(pass)) {
-            document.getElementById('login-box').style.display = 'none';
-            document.getElementById('admin-panel').classList.add('visible');
-            renderAdminProductos();
-        } else {
-            document.getElementById('login-error').style.display = 'block';
+        const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+            errorEl.textContent = 'No se pudo iniciar sesión. Revisa el correo y la contraseña.';
+            errorEl.style.display = 'block';
+            return;
         }
+
+        if (!data.user || data.user.id !== ADMIN_UUID) {
+            await window.supabaseClient.auth.signOut();
+            errorEl.textContent = 'Esta cuenta no tiene permiso para administrar la tienda.';
+            errorEl.style.display = 'block';
+            return;
+        }
+
+        errorEl.style.display = 'none';
+        document.getElementById('login-box').style.display = 'none';
+        document.getElementById('admin-panel').classList.add('visible');
+        await renderAdminProductos();
     }
 
-    function cerrarSesion() {
-        logoutAdmin();
+    async function cerrarSesion() {
+        await logoutAdmin();
+        limpiarFormulario();
         document.getElementById('admin-panel').classList.remove('visible');
         document.getElementById('login-box').style.display = 'block';
         document.getElementById('admin-password').value = '';
-        document.getElementById('login-error').style.display = 'none';
-    }
-
-    // Cuando eligen un archivo
-    document.getElementById('prod-archivo').addEventListener('change', function(e) {
-        const archivo = e.target.files[0];
-        if (!archivo) return;
-
-        // Aviso si es muy pesada
-        if (archivo.size > 800 * 1024) {
-            alert('La imagen es un poco pesada. Se recomienda menos de 800 KB para que no ocupe mucho espacio.');
-        }
-
-        const lector = new FileReader();
-        lector.onload = function(ev) {
-            imagenBase64 = ev.target.result; // data:image/...;base64,...
-            document.getElementById('prod-imagen').value = ''; // limpiar URL
-            mostrarVistaPrevia(imagenBase64);
-        };
-        lector.readAsDataURL(archivo);
-    });
-
-    // Si pegan una URL, también mostramos vista previa
-    document.getElementById('prod-imagen').addEventListener('input', function() {
-        const url = this.value.trim();
-        if (url) {
-            imagenBase64 = ''; // priorizar URL
-            mostrarVistaPrevia(url);
-        } else {
-            document.getElementById('vista-previa').style.display = 'none';
-        }
-    });
-
-    function mostrarVistaPrevia(src) {
-        const vista = document.getElementById('vista-previa');
-        const img = document.getElementById('preview-img');
-        img.src = src;
-        vista.style.display = 'block';
     }
 
     function quitarImagen() {
-        imagenBase64 = '';
         document.getElementById('prod-archivo').value = '';
         document.getElementById('prod-imagen').value = '';
         document.getElementById('vista-previa').style.display = 'none';
         document.getElementById('preview-img').src = '';
     }
 
-    // Sobrescribimos la función de guardar para incluir la imagen
-    function guardarProductoForm(e) {
-        e.preventDefault();
-
-        const id = document.getElementById('prod-id').value.trim();
-        const nombre = document.getElementById('prod-nombre').value.trim();
-        const descripcion = document.getElementById('prod-descripcion').value.trim();
-        const marca = document.getElementById('prod-marca').value;
-        const precio = parseFloat(document.getElementById('prod-precio').value) || 0;
-        const stock = parseInt(document.getElementById('prod-stock').value) || 0;
-        const urlImagen = document.getElementById('prod-imagen').value.trim();
-        const activo = document.getElementById('prod-activo').checked;
-
-        // Prioridad: base64 (archivo subido) > URL pegada
-        const imagenFinal = imagenBase64 || urlImagen || '';
-
-        if (!nombre) {
-            alert('El nombre es obligatorio');
+    document.getElementById('prod-archivo').addEventListener('change', function () {
+        const archivo = this.files[0];
+        if (!archivo) return;
+        if (archivo.size > 2 * 1024 * 1024) {
+            alert('La imagen supera el límite de 2 MB. Elige una más pequeña.');
+            this.value = '';
             return;
         }
-
-        let productos = obtenerProductos();
-
-        if (id) {
-            const idx = productos.findIndex(p => p.id === id);
-            if (idx >= 0) {
-                productos[idx] = {
-                    ...productos[idx],
-                    nombre, descripcion, marca, precio, stock,
-                    imagen: imagenFinal,
-                    activo
-                };
-            }
-        } else {
-            const nuevoId = marca.substring(0, 3) + '-' + Date.now().toString(36);
-            productos.push({
-                id: nuevoId,
-                nombre,
-                descripcion,
-                marca,
-                precio,
-                stock,
-                imagen: imagenFinal,
-                activo
-            });
-        }
-
-        guardarProductos(productos);
-        limpiarFormulario();
-        renderAdminProductos();
-        alert('Producto guardado correctamente');
-    }
-
-    // Mejoramos editar para cargar la imagen
-    function editarProducto(id) {
-        const p = obtenerProductoPorId(id);
-        if (!p) return;
-
-        document.getElementById('form-titulo').textContent = 'Editar producto';
-        document.getElementById('prod-id').value = p.id;
-        document.getElementById('prod-nombre').value = p.nombre;
-        document.getElementById('prod-descripcion').value = p.descripcion || '';
-        document.getElementById('prod-marca').value = p.marca;
-        document.getElementById('prod-precio').value = p.precio;
-        document.getElementById('prod-stock').value = p.stock;
-        document.getElementById('prod-activo').checked = p.activo;
-
-        // Cargar imagen existente
-        imagenBase64 = '';
-        document.getElementById('prod-archivo').value = '';
-        if (p.imagen) {
-            if (p.imagen.startsWith('data:')) {
-                imagenBase64 = p.imagen;
-                document.getElementById('prod-imagen').value = '';
-            } else {
-                document.getElementById('prod-imagen').value = p.imagen;
-            }
-            mostrarVistaPrevia(p.imagen);
-        } else {
-            document.getElementById('prod-imagen').value = '';
-            document.getElementById('vista-previa').style.display = 'none';
-        }
-
-        document.getElementById('form-producto').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function limpiarFormulario() {
-        document.getElementById('form-titulo').textContent = 'Agregar nuevo producto';
-        document.getElementById('prod-id').value = '';
-        document.getElementById('form-producto').reset();
-        document.getElementById('prod-activo').checked = true;
-        quitarImagen();
-    }
-
-    // Enter para login
-    document.getElementById('admin-password').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') intentarLogin();
+        document.getElementById('prod-imagen').value = '';
+        document.getElementById('preview-img').src = URL.createObjectURL(archivo);
+        document.getElementById('vista-previa').style.display = 'block';
     });
 
-    // Si ya está logueado
-    document.addEventListener('DOMContentLoaded', () => {
-        if (verificarAdmin()) {
+    document.getElementById('prod-imagen').addEventListener('input', function () {
+        const url = this.value.trim();
+        if (!url) {
+            document.getElementById('vista-previa').style.display = 'none';
+            return;
+        }
+        document.getElementById('prod-archivo').value = '';
+        document.getElementById('preview-img').src = url;
+        document.getElementById('vista-previa').style.display = 'block';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', intentarLogin);
+    document.getElementById('form-producto').addEventListener('submit', guardarProductoForm);
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const sesionActiva = await verificarAdmin();
+        if (sesionActiva) {
             document.getElementById('login-box').style.display = 'none';
             document.getElementById('admin-panel').classList.add('visible');
-            renderAdminProductos();
+            await renderAdminProductos();
         }
     });
 </script>

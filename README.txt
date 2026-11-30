@@ -1,59 +1,36 @@
-========================================
-MILENA - Tienda de Perfumes y Cosméticos
-========================================
+MILENA - Tienda conectada a Supabase
 
-Archivos incluidos:
-- index.html      → Página de inicio
-- yambal.html     → Catálogo Yambal (dinámico)
-- esika.html      → Catálogo Ésika (dinámico)
-- carrito.html    → Carrito de compras
-- contacto.html   → Contacto y WhatsApp
-- admin.html      → Panel de administración
-- estilo.css      → Estilos
-- productos.js    → Lógica de productos, carrito y admin
+ARCHIVOS
+- index.html, yambal.html, esika.html, carrito.html, contacto.html
+- admin.html
+- estilo.css
+- productos.js
+- supabase.js
+- SUPABASE_POLITICAS.sql
 
-----------------------------------------
-CÓMO USAR
-----------------------------------------
+CAMBIOS
+- Los productos se leen y guardan en la tabla public.productos de Supabase.
+- El carrito continúa guardándose localmente en cada navegador.
+- El acceso del administrador usa Supabase Authentication (correo y contraseña).
+- Las fotos se suben al bucket público "productos".
+- Se conserva el diseño original de la tienda.
 
-1. Abre cualquier archivo HTML en el navegador (mejor con un servidor local
-   o subiendo los archivos a un hosting).
+ANTES DE PROBAR
+1. En Supabase, confirma que la tabla public.productos tenga las columnas:
+   id (bigint identity), marca, nombre, descripcion, precio, stock,
+   imagen, activo, created_at.
+2. El bucket de Storage debe llamarse exactamente productos y ser público.
+3. Ejecuta SUPABASE_POLITICAS.sql en SQL Editor.
+4. Verifica que el UUID de Milena en Authentication > Users sea exactamente:
+   929bdbbe-8c0e-48fd-b67d-26afdbed8a74
+   Si no coincide, NO ejecutes el SQL: reemplaza el UUID por el correcto.
+5. En Supabase Authentication, la cuenta debe tener correo y contraseña válidos.
+6. No publiques claves secret/service_role. supabase.js solo debe contener la
+   clave publishable.
 
-2. COMPRADORES:
-   - Navegan por Yanbal o Ésika
-   - Agregan productos al carrito
-   - Van al carrito, revisan cantidades y hacen clic en
-     "Pedir por WhatsApp". Se abre WhatsApp con el pedido listo.
-
-3. ADMINISTRADOR:
-   - Entra a admin.html
-   - Contraseña por defecto: milena2026
-     (cámbiala en productos.js → ADMIN_PASSWORD)
-   - Puedes:
-     • Agregar nuevos productos
-     • Editar nombre, descripción, precio, stock, imagen
-     • Marcar como oculto / visible
-     • Eliminar productos
-     • El stock controla si aparece como "Agotado"
-
-----------------------------------------
 IMPORTANTE
-----------------------------------------
+La tabla está vacía según la última revisión compartida, por eso el catálogo
+mostrará "No hay productos disponibles" hasta que Milena agregue productos
+desde admin.html.
 
-Los productos y el carrito se guardan en el navegador (localStorage).
-
-- Ideal para uso personal o en un solo dispositivo.
-- Si abres la página en otro celular/computadora, los productos
-  del admin NO aparecerán (cada navegador tiene su propia copia).
-
-Para una tienda real donde todos vean los mismos productos:
-  → Conectar a Firebase, Supabase u otro backend gratuito.
-  Puedo ayudarte a hacerlo cuando quieras.
-
-----------------------------------------
-CAMBIAR CONTRASEÑA DE ADMIN
-----------------------------------------
-
-Abre productos.js y busca la línea:
-  const ADMIN_PASSWORD = 'milena2026';
-Cámbiala por la que quieras.
+Para abrirlo, usa Live Server en VS Code y entra a index.html.
