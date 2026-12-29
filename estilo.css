@@ -64,7 +64,7 @@ main { width: min(1160px, 100%); margin: 0 auto; padding: 34px 22px 56px; flex: 
 .boton, .whatsapp, .btn-agregar, .btn-pedir, .btn-admin, .btn-guardar {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 12px 21px; border: 0; border-radius: 30px; text-decoration: none;
-  color: white; background: var(--plum); font: 650 .92rem inherit; cursor: pointer;
+  color: white; background: var(--plum); font-family: inherit; font-size: .92rem; font-weight: 650; cursor: pointer;
   transition: transform .18s, background .18s, box-shadow .18s;
 }
 .boton:hover, .btn-agregar:hover, .btn-guardar:hover { transform: translateY(-2px); background: #713653; box-shadow: 0 8px 18px rgba(84,36,63,.18); }
@@ -88,7 +88,7 @@ main { width: min(1160px, 100%); margin: 0 auto; padding: 34px 22px 56px; flex: 
 .foto { height: 220px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; border-radius: 13px; background: linear-gradient(145deg,#f8f0f3,#f0e7e9); }
 .foto img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .foto-placeholder { color: #bd9aab; font-size: 2.7rem; }
-.producto h3 { color: var(--plum-deep); font: 650 1.08rem/1.35 inherit; margin-bottom: 5px; }
+.producto h3 { color: var(--plum-deep); font-size: 1.08rem; font-weight: 650; line-height: 1.35; margin-bottom: 5px; }
 .descripcion { min-height: 42px; margin-bottom: 12px; color: var(--muted); font-size: .88rem; }
 .precio-stock { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 .precio { color: var(--plum); font-size: 1.25rem; font-weight: 750; }
