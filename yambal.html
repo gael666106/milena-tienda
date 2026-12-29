@@ -1,51 +1,32 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yambal - Milena</title>
-    <link rel="stylesheet" href="estilo.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#321629">
+  <title>Yanbal | Catálogo Milena</title>
+  <meta name="description" content="Explora perfumes y productos de belleza Yanbal disponibles en Milena. Consulta disponibilidad y realiza tu pedido por WhatsApp.">
+  <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
-<header>
-    <h1>🌸 YAMBAL</h1>
-    <p>Perfumes y Cosméticos</p>
-</header>
-
-<nav>
-    <a href="index.html">Inicio</a>
-    <a href="yambal.html" class="activo">Yambal</a>
-    <a href="esika.html">Ésika</a>
-    <a href="contacto.html">Contacto</a>
-    <a href="carrito.html" class="nav-carrito">
-        🛒 Carrito
-        <span id="contador-carrito">0</span>
-    </a>
-</nav>
-
-<main>
+  <header><h1>YANBAL</h1><p>Perfumes · belleza · cuidado personal</p></header>
+  <nav aria-label="Navegación principal">
+    <a href="index.html">Inicio</a><a href="yambal.html" class="activo" aria-current="page">Yanbal</a>
+    <a href="esika.html">Ésika</a><a href="contacto.html">Contacto</a>
+    <a href="carrito.html" class="nav-carrito">Carrito <span id="contador-carrito">0</span></a>
+  </nav>
+  <main>
     <section class="bienvenida">
-        <h2>Catálogo Yambal</h2>
-        <p>Conoce nuestros productos disponibles. Agrega al carrito y pide por WhatsApp.</p>
+      <h2>Catálogo Yanbal</h2>
+      <p>Descubre los productos disponibles. Añade tus favoritos al carrito y consulta tu pedido por WhatsApp.</p>
     </section>
-
-    <section class="productos" id="lista-productos">
-        <!-- Se llena con JavaScript -->
+    <section class="productos" id="lista-productos" aria-label="Productos Yanbal">
+      <p class="sin-productos">Cargando catálogo...</p>
     </section>
-</main>
-
-<footer>
-    <p>© 2026 Milena - Perfumes y Cosméticos</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="productos.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        renderProductos('yambal', 'lista-productos');
-    });
-</script>
+  </main>
+  <footer><p>© 2026 Milena · Yanbal</p></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script><script src="productos.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => renderProductos('yambal', 'lista-productos'));</script>
 </body>
 </html>
