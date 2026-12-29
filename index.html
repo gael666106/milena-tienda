@@ -1,88 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Miky Gabo | Tienda MILENA - Perfumes y Cosméticos</title>
-
-    <meta name="description" content="Miky Gabo - Tienda MILENA. Encuentra perfumes, cosméticos y productos de belleza de Yambal y Ésika. Realiza tus pedidos por WhatsApp.">
-
-    <meta name="author" content="Miky Gabo">
-
-    <meta property="og:title" content="Miky Gabo | Tienda MILENA">
-    <meta property="og:description" content="Perfumes, cosméticos y productos de belleza de Yambal y Ésika.">
-    <meta property="og:url" content="https://gael666106.github.io/milena-tienda/">
-    <meta property="og:type" content="website">
-
-    <link rel="stylesheet" href="estilo.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#321629">
+  <title>Milena | Perfumes, belleza y cuidado personal</title>
+  <meta name="description" content="Descubre perfumes, maquillaje y productos de belleza de Yanbal y Ésika en Milena. Consulta disponibilidad y realiza tu pedido por WhatsApp.">
+  <meta property="og:title" content="Milena | Perfumes y belleza">
+  <meta property="og:description" content="Encuentra tus favoritos de Yanbal y Ésika. Atención y pedidos por WhatsApp.">
+  <meta property="og:url" content="https://gael666106.github.io/milena-tienda/">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
-    <header>
-        <h1>✨ MIKY GABO | MILENA ✨</h1>
-        <p>Perfumes y Cosméticos</p>
-    </header>
-
-    <nav>
-        <a href="index.html" class="activo">Inicio</a>
-        <a href="yambal.html">Yambal</a>
-        <a href="esika.html">Ésika</a>
-        <a href="contacto.html">Contacto</a>
-        <a href="carrito.html" class="nav-carrito">
-            🛒 Carrito
-            <span id="contador-carrito">0</span>
-        </a>
-    </nav>
-
-    <main>
-        <section class="bienvenida">
-            <h2>Bienvenidos</h2>
-            <p>
-                Encuentra tus perfumes y productos favoritos
-                de Yambal y Ésika. Elige, agrega al carrito y pide por WhatsApp.
-            </p>
-        </section>
-
-        <section class="marcas">
-            <div class="marca">
-                <h2>🌸 Yambal</h2>
-                <p>
-                    Descubre perfumes, fragancias y productos
-                    de belleza de alta calidad.
-                </p>
-                <a class="boton" href="yambal.html">Ver productos</a>
-            </div>
-
-            <div class="marca">
-                <h2>💄 Ésika</h2>
-                <p>
-                    Encuentra perfumes, maquillaje y productos
-                    de belleza para todos los días.
-                </p>
-                <a class="boton" href="esika.html">Ver productos</a>
-            </div>
-        </section>
-
-        <section class="pedido">
-            <h2>📱 ¿Quieres hacer un pedido?</h2>
-            <p>
-                Agrega productos al carrito y luego escríbenos por WhatsApp.
-                También puedes contactarnos directamente.
-            </p>
-            <a class="whatsapp" href="https://wa.me/59178785690" target="_blank">
-                💬 Pedir por WhatsApp
-            </a>
-        </section>
-    </main>
-
-    <footer>
-        <p>© 2026 Milena - Perfumes y Cosméticos</p>
-        <p>Yanbal • Ésika</p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase.js"></script>
-    <script src="productos.js"></script>
+  <header>
+    <h1>MILENA</h1>
+    <p>Perfumes · belleza · cuidado personal</p>
+  </header>
+  <nav aria-label="Navegación principal">
+    <a href="index.html" class="activo" aria-current="page">Inicio</a>
+    <a href="yambal.html">Yanbal</a>
+    <a href="esika.html">Ésika</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="carrito.html" class="nav-carrito">Carrito <span id="contador-carrito">0</span></a>
+  </nav>
+  <main>
+    <section class="bienvenida">
+      <h2>Detalles que hablan de ti</h2>
+      <p>Explora una selección de perfumes, maquillaje y productos de belleza. Encuentra tus favoritos y consulta tu pedido directamente con nosotros.</p>
+    </section>
+    <section class="marcas" aria-label="Explora nuestras marcas">
+      <article class="marca">
+        <h2>Yanbal</h2>
+        <p>Fragancias y productos de belleza para acompañarte en cada momento.</p>
+        <a class="boton" href="yambal.html">Explorar Yanbal</a>
+      </article>
+      <article class="marca">
+        <h2>Ésika</h2>
+        <p>Descubre maquillaje, perfumes y opciones para tu rutina diaria.</p>
+        <a class="boton" href="esika.html">Explorar Ésika</a>
+      </article>
+    </section>
+    <section class="pedido">
+      <h2>¿Ya encontraste lo que buscas?</h2>
+      <p>Agrega tus productos al carrito y envíanos tu pedido por WhatsApp. Confirmaremos contigo la disponibilidad.</p>
+      <a class="whatsapp" href="https://wa.me/59178785690" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 Milena · Perfumes y belleza</p>
+    <p>Yanbal · Ésika</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="productos.js"></script>
 </body>
 </html>
