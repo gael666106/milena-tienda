@@ -209,6 +209,45 @@ async function renderProductos(marcaFiltro, contenedorId) {
   }
 }
 
+
+ // ---------- PORTADA: PRODUCTOS DESTACADOS ----------
+async function renderProductosDestacados(contenedorId) {
+  const contenedor = document.getElementById(contenedorId);
+  if (!contenedor) return;
+
+  contenedor.innerHTML = '<p class="sin-productos">Cargando productos destacados...</p>';
+  try {
+    const productos = (await obtenerProductos(false)).slice(0, 3);
+    if (!productos.length) {
+      contenedor.innerHTML = '<p class="sin-productos">Pronto tendremos productos destacados para ti.</p>';
+      return;
+    }
+
+    contenedor.innerHTML = productos.map(p => {
+      const agotado = Number(p.stock) <= 0;
+      const imagen = p.imagen
+        ? `<img src="${escaparHTML(p.imagen)}" alt="${escaparHTML(p.nombre)}" loading="lazy">`
+        : '<div class="destacado-placeholder" aria-label="Imagen no disponible"><span>✧</span><small>Milena</small></div>';
+      return `
+        <article class="producto destacado-producto ${agotado ? 'agotado' : ''}" data-id="${p.id}">
+          <div class="foto foto-destacada">${imagen}</div>
+          <p class="marca-producto">${escaparHTML(nombreMarca(p.marca))}</p>
+          <h3>${escaparHTML(p.nombre)}</h3>
+          <div class="precio-stock">
+            <strong class="precio">Bs. ${Number(p.precio).toFixed(2)}</strong>
+            ${agotado ? '<span class="badge-agotado">Agotado</span>' : '<span class="badge-stock">Disponible</span>'}
+          </div>
+          ${agotado
+            ? '<button class="btn-disabled" disabled>Agotado</button>'
+            : `<button class="btn-agregar" onclick="agregarYNotificar(${p.id})">🛒 Agregar al carrito</button>`}
+        </article>`;
+    }).join('');
+  } catch (error) {
+    console.error('No se pudieron cargar los destacados:', error);
+    contenedor.innerHTML = '<p class="sin-productos">No se pudieron cargar los productos. Visita nuestros catálogos.</p>';
+  }
+}
+
 // ---------- PÁGINA CARRITO ----------
 async function renderCarrito() {
   const contenedor = document.getElementById('lista-carrito');
