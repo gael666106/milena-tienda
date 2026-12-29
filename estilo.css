@@ -19,7 +19,7 @@ nav a:hover,nav a.activo { background:rgba(255,255,255,.14); color:#f4c7d8; }
 .nav-carrito { position:relative; margin-left:5px; }
 #contador-carrito { position:absolute; top:-5px; right:-5px; min-width:19px; height:19px; padding:0 5px; border-radius:20px; display:none; align-items:center; justify-content:center; background:#d85c7b; color:#fff; font-size:.7rem; font-weight:800; }
 main { width:min(1160px,100%); margin:0 auto; padding:30px 22px 56px; flex:1; }
-.bienvenida { position:relative; isolation:isolate; overflow:hidden; min-height:360px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; margin:0 0 28px; padding:48px clamp(25px,6vw,72px); border:1px solid #f0e1e5; border-radius:25px; background:linear-gradient(90deg,rgba(251,241,238,.98) 0%,rgba(251,241,238,.92) 40%,rgba(251,241,238,.12) 100%),url("assets/portada-perfumes.svg") center right/cover no-repeat; box-shadow:var(--shadow); }
+.bienvenida { position:relative; isolation:isolate; overflow:hidden; min-height:360px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; margin:0 0 28px; padding:48px clamp(25px,6vw,72px); border:1px solid #f0e1e5; border-radius:25px; background:linear-gradient(90deg,rgba(251,241,238,.98) 0%,rgba(251,241,238,.92) 40%,rgba(251,241,238,.12) 100%),url("/milena-tienda/assets/portada-perfumes.svg") center right/cover no-repeat; box-shadow:var(--shadow); }
 .bienvenida::after { content:""; position:absolute; z-index:-1; right:8%; bottom:-95px; width:240px; height:240px; border:1px solid rgba(132,65,95,.13); border-radius:50%; box-shadow:0 0 0 20px rgba(132,65,95,.035),0 0 0 42px rgba(132,65,95,.025); }
 .bienvenida h2 { max-width:510px; color:var(--plum-deep); font:italic 600 clamp(2.3rem,5vw,4rem)/1.08 Georgia,serif; margin-bottom:17px; }
 .bienvenida p { max-width:460px; color:#57454f; font-size:clamp(1rem,1.8vw,1.2rem); margin-bottom:23px; }
@@ -27,8 +27,8 @@ main { width:min(1160px,100%); margin:0 auto; padding:30px 22px 56px; flex:1; }
 .marcas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin:0 0 42px; }
 .marca { position:relative; isolation:isolate; overflow:hidden; min-height:260px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:30px; border:1px solid var(--line); border-radius:22px; background-color:#f8eeea; background-position:center; background-size:cover; box-shadow:var(--shadow); transition:transform .25s,box-shadow .25s; }
 .marca::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(255,249,246,.97) 0%,rgba(255,249,246,.9) 50%,rgba(255,249,246,.12) 100%); }
-.marca:nth-child(1) { background-image:url("assets/yanbal-fondo.svg"); }
-.marca:nth-child(2) { background-image:url("assets/esika-fondo.svg"); }
+.marca:nth-child(1) { background-image:url("/milena-tienda/assets/yanbal-fondo.svg"); }
+.marca:nth-child(2) { background-image:url("/milena-tienda/assets/esika-fondo.svg"); }
 .marca:hover { transform:translateY(-4px); box-shadow:0 20px 48px rgba(53,25,43,.13); }
 .marca h2 { position:relative; z-index:1; color:var(--plum); font:600 2rem Georgia,serif; margin-bottom:9px; }
 .marca p { position:relative; z-index:1; max-width:270px; color:#61545b; margin-bottom:20px; }
@@ -40,7 +40,7 @@ main { width:min(1160px,100%); margin:0 auto; padding:30px 22px 56px; flex:1; }
 .btn-agregar.agregado { background:var(--success); }
 .btn-agregar:disabled,button:disabled { opacity:.55; cursor:not-allowed; }
 .btn-disabled { width:100%; margin-top:12px; padding:12px; border:0; border-radius:30px; background:#eee9ec; color:#81777e; font-weight:650; }
-.pedido { margin:35px 0; padding:34px 24px; text-align:center; background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(249,235,240,.96)),url("assets/yanbal-fondo.svg") center/cover; border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); }
+.pedido { margin:35px 0; padding:34px 24px; text-align:center; background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(249,235,240,.96)),url("/milena-tienda/assets/yanbal-fondo.svg") center/cover; border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); }
 .pedido h2 { color:var(--plum); font:600 1.65rem Georgia,serif; margin-bottom:9px; }
 .pedido p { color:var(--muted); margin:0 auto 20px; max-width:620px; }
 .productos { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:22px; margin-top:18px; }
@@ -123,7 +123,7 @@ footer p { margin:3px 0; font-size:.86rem; opacity:.9; }
   header p { max-width:320px; margin:5px auto 0; font-size:.72rem; letter-spacing:.12em; }
   nav { gap:2px; padding:8px 5px; }
   nav a { padding:7px 9px; font-size:.8rem; }
-  .bienvenida { min-height:400px; align-items:center; text-align:center; padding:34px 22px 185px; background-image:linear-gradient(180deg,rgba(251,241,238,.98) 0%,rgba(251,241,238,.91) 48%,rgba(251,241,238,.05) 100%),url("assets/portada-perfumes.svg"); background-position:center,bottom right; background-size:cover,auto 58%; }
+  .bienvenida { min-height:400px; align-items:center; text-align:center; padding:34px 22px 185px; background-image:linear-gradient(180deg,rgba(251,241,238,.98) 0%,rgba(251,241,238,.91) 48%,rgba(251,241,238,.05) 100%),url("/milena-tienda/assets/portada-perfumes.svg"); background-position:center,bottom right; background-size:cover,auto 58%; }
   .bienvenida h2 { font-size:clamp(2.1rem,9vw,3rem); }
   .bienvenida p { font-size:.98rem; }
   .marcas { grid-template-columns:1fr; gap:15px; }
