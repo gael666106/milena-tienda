@@ -150,3 +150,121 @@ footer p { margin:3px 0; font-size:.86rem; opacity:.9; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; }
 }
+
+/* ===== MILENA EDITORIAL HOME REFRESH ===== */
+.cabecera-marca {
+  min-height: 150px;
+  padding: 42px 20px 24px;
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(177,91,127,.28),transparent 38%),
+    linear-gradient(115deg,#59233f 0%,#351629 100%);
+}
+.cabecera-marca .logo-floral {
+  position:absolute; z-index:0; right:5%; top:-45px; width:190px; height:190px;
+  opacity:.42; pointer-events:none;
+}
+.cabecera-marca h1 {
+  font-size:clamp(2.7rem,5vw,4rem); letter-spacing:.11em;
+}
+.cabecera-marca p {
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  margin-top:3px; letter-spacing:.2em; font-size:.83rem;
+}
+.cabecera-marca p span { width:42px; height:1px; background:#d7a7b8; opacity:.8; }
+.portada-editorial {
+  min-height:440px; margin:0 -22px 26px; border:0; border-radius:0;
+  padding:55px clamp(28px,5vw,74px);
+  background:
+    linear-gradient(90deg,rgba(255,239,232,.98) 0%,rgba(255,239,232,.92) 36%,rgba(255,239,232,.12) 68%,rgba(255,239,232,0) 100%),
+    url("/milena-tienda/assets/portada-editorial.svg") center/cover no-repeat;
+  box-shadow:none;
+}
+.portada-copy { max-width:560px; }
+.portada-editorial .eyebrow {
+  margin:0 0 12px; color:#9b6075; font-size:.75rem; font-weight:800;
+  letter-spacing:.2em; text-transform:uppercase;
+}
+.portada-editorial h2 {
+  max-width:550px; margin-bottom:18px; color:#40172f;
+  font:italic 600 clamp(2.7rem,5.6vw,5rem)/.99 Georgia,"Times New Roman",serif;
+}
+.portada-editorial p:not(.eyebrow) {
+  max-width:430px; margin-bottom:25px; color:#482638;
+  font-size:clamp(1.08rem,2vw,1.4rem); line-height:1.4;
+}
+.portada-editorial .boton { padding:14px 25px; font-size:1rem; }
+.portada-indicadores { position:absolute; bottom:18px; left:50%; display:flex; gap:12px; transform:translateX(-50%); }
+.portada-indicadores span { width:13px; height:13px; border-radius:50%; background:rgba(91,39,65,.24); }
+.portada-indicadores span:first-child { background:#672440; }
+.marca:nth-child(1) {
+  background-image:linear-gradient(90deg,rgba(255,247,239,.97) 0%,rgba(255,247,239,.78) 50%,rgba(255,247,239,.04) 100%),url("/milena-tienda/assets/yanbal-editorial.svg");
+}
+.marca:nth-child(2) {
+  background-image:linear-gradient(90deg,rgba(255,245,244,.97) 0%,rgba(255,245,244,.76) 50%,rgba(255,245,244,.02) 100%),url("/milena-tienda/assets/esika-editorial.svg");
+}
+.marca::before { display:none; }
+.destacados { position:relative; isolation:isolate; margin:38px -22px 40px; padding:28px 22px 34px; overflow:hidden; }
+.destacados::before,.destacados::after {
+  content:""; position:absolute; z-index:-1; width:170px; height:170px; opacity:.11;
+  background:url("/milena-tienda/assets/flor-milena.svg") center/contain no-repeat; pointer-events:none;
+}
+.destacados::before { left:-45px; top:-42px; }
+.destacados::after { right:-45px; top:-42px; transform:scaleX(-1); }
+.titulo-seccion { display:flex; align-items:center; justify-content:center; gap:22px; margin-bottom:22px; }
+.titulo-seccion span { width:min(13vw,120px); height:1px; background:#6b334e; }
+.titulo-seccion h2 { color:#54243f; text-align:center; font:italic 600 clamp(1.8rem,3vw,2.6rem)/1.1 Georgia,serif; }
+.productos-destacados { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+.destacado-producto { padding:12px; border:1px solid #f0e1e3; border-radius:18px; background:rgba(255,255,255,.93); }
+.foto-destacada { height:210px; margin-bottom:10px; background:#f8eeeb; }
+.foto-destacada img { object-fit:contain; mix-blend-mode:normal; }
+.marca-producto { margin:2px 0 4px; color:#a05c77; font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.destacado-producto h3 { min-height:48px; font-family:Georgia,serif; text-align:center; }
+.destacado-producto .precio-stock { margin:10px 0; justify-content:center; }
+.destacado-producto .btn-agregar { margin-top:8px; background:#f3e5e1; color:#4c2039; }
+.destacado-producto .btn-agregar:hover { background:#e8cbd4; }
+.destacado-placeholder {
+  width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#a26c81; background:radial-gradient(circle at 50% 38%,#fff 0,#f6e1e3 55%,#edd0d6 100%);
+}
+.destacado-placeholder span { font:4rem Georgia,serif; }
+.destacado-placeholder small { font:italic 1.2rem Georgia,serif; letter-spacing:.18em; }
+.pedido {
+  background:
+    linear-gradient(110deg,rgba(255,255,255,.94),rgba(249,235,240,.86)),
+    url("/milena-tienda/assets/esika-editorial.svg") center/cover no-repeat;
+}
+@media(max-width:700px) {
+  .cabecera-marca { min-height:135px; padding:31px 12px 20px; }
+  .cabecera-marca .logo-floral { right:-35px; top:-50px; width:150px; height:150px; opacity:.3; }
+  .cabecera-marca h1 { font-size:2.5rem; }
+  .cabecera-marca p { max-width:100%; gap:8px; font-size:.65rem; letter-spacing:.12em; }
+  .cabecera-marca p span { width:18px; }
+  .portada-editorial {
+    min-height:530px; margin:0 -14px 20px; padding:34px 20px 225px;
+    align-items:center; justify-content:flex-start; text-align:center;
+    background:
+      linear-gradient(180deg,rgba(255,240,234,.99) 0%,rgba(255,240,234,.94) 44%,rgba(255,240,234,.05) 78%),
+      url("/milena-tienda/assets/portada-editorial.svg") center bottom/auto 62% no-repeat,
+      #f5d9d7;
+  }
+  .portada-copy { width:100%; }
+  .portada-editorial .eyebrow { font-size:.65rem; }
+  .portada-editorial h2 { max-width:440px; margin:0 auto 15px; font-size:clamp(2.55rem,10vw,3.8rem); }
+  .portada-editorial p:not(.eyebrow) { margin:0 auto 18px; font-size:1.04rem; }
+  .portada-indicadores { bottom:12px; }
+  .marca { min-height:250px; }
+  .productos-destacados { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .foto-destacada { height:145px; }
+  .destacado-producto { padding:9px; }
+  .destacado-producto h3 { min-height:60px; font-size:.92rem; }
+  .destacado-producto .precio { font-size:1rem; }
+  .destacado-producto .btn-agregar { font-size:.76rem; padding:10px 7px; }
+  .destacados { margin:25px -14px 30px; padding:24px 14px; }
+  .titulo-seccion { gap:10px; }
+  .titulo-seccion span { width:25px; }
+}
+@media(max-width:390px) {
+  .portada-editorial { min-height:500px; padding-bottom:205px; }
+  .productos-destacados { grid-template-columns:1fr 1fr; }
+  .foto-destacada { height:130px; }
+}
